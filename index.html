@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171923">
+<meta name="description" content="毎日の身だしなみとセルフケアを記録するMY GLOW UP">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>MY GLOW UP</title>
+<style>
+:root{--bg:#10121a;--panel:#191d29;--panel2:#222838;--text:#f5f5f8;--muted:#a5adbd;--accent:#8c9eff;--accent2:#e7a8d0;--line:#30384a;--good:#6bd5a1;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#242a40 0,#10121a 55%);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
+.app{max-width:760px;margin:auto;padding:22px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 22px}
+.brand{font-size:1.35rem;font-weight:850;letter-spacing:.12em}.sub{font-size:.76rem;color:var(--muted);margin-top:3px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;font-size:.72rem;color:var(--muted)}
+.card{background:linear-gradient(145deg,var(--panel),#171b26);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin:13px 0;box-shadow:0 12px 32px #0002}
+h2{font-size:1rem;margin:0 0 13px}h3{font-size:.91rem;margin:0}.muted{color:var(--muted)}.small{font-size:.78rem;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}.percent{font-size:2.7rem;font-weight:850;letter-spacing:-.06em;color:var(--good)}
+.progress{height:9px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:10px 0 7px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--good));border-radius:99px;transition:width .25s}
+.tabs{display:flex;gap:7px;overflow:auto;margin:18px 0}.tab{flex:1;min-width:max-content;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:.82rem}.tab.active{background:var(--accent);border-color:var(--accent);color:#111522;font-weight:750}
+.group{border:1px solid var(--line);border-radius:15px;padding:13px;margin:10px 0;background:#ffffff04}.grouphead{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.task{display:flex;align-items:center;gap:11px;padding:9px 2px;font-size:.9rem;border-top:1px solid #ffffff0b}.task input{width:19px;height:19px;accent-color:var(--good);flex:none}.task.done span{text-decoration:line-through;color:var(--muted)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.btn{border:1px solid var(--line);background:var(--panel2);padding:10px 13px;border-radius:12px;font-size:.83rem}.primary{background:var(--accent);color:#111522;border-color:var(--accent);font-weight:750}.danger{color:#ffb2b2}.field{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);margin:6px 0 12px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--panel2);border-radius:14px;padding:12px}.stat strong{display:block;font-size:1.35rem;margin-top:4px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{min-height:43px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);display:grid;place-items:center;font-size:.8rem;position:relative}.day.today{outline:2px solid var(--accent)}.day.selected{background:var(--accent);color:#111522;font-weight:800}.day.marked:after{content:"";position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:var(--good)}.day.selected.marked:after{background:#111522}
+textarea{min-height:105px;resize:vertical}.hidden{display:none!important}.swatches{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:32px;height:32px;border-radius:50%;border:3px solid transparent}.swatch.chosen{outline:2px solid var(--text);outline-offset:2px}
+footer{text-align:center;color:var(--muted);font-size:.72rem;margin:25px 0}
+@media(min-width:600px){.app{padding:30px 24px 60px}.card{padding:20px}.day{min-height:52px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">MY GLOW UP</div><div class="sub">small habits, your own style.</div></div><span class="pill">SELF CARE TRACKER</span></header>
+<section class="card">
+ <div class="hero"><div><div class="small" id="todayLabel">TODAY'S PROGRESS</div><div class="muted" id="dateLabel"></div></div><div class="percent" id="percent">0%</div></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="row between small"><span id="count">0 / 24 完了</span><span id="message">少しずつ続けよう。</span></div>
+</section>
+<div class="statgrid">
+ <div class="stat"><span class="small">連続達成</span><strong id="streak">0日</strong></div>
+ <div class="stat"><span class="small">今週の達成率</span><strong id="weekRate">0%</strong></div>
+ <div class="stat"><span class="small">記録した日</span><strong id="recordDays">0日</strong></div>
+</div>
+<nav class="tabs">
+ <button class="tab active" data-tab="check">毎日のチェック</button><button class="tab" data-tab="history">日付別記録</button><button class="tab" data-tab="review">週の振り返り</button><button class="tab" data-tab="settings">設定</button>
+</nav>
+<main>
+<section id="check" class="panel">
+ <div class="row between"><h2>今日のルーティン</h2><input id="checkDate" type="date" class="field" style="width:auto;margin:0"></div>
+ <div id="tasks"></div>
+ <div class="row between" style="margin-top:13px"><button class="btn" id="clearDay">この日のチェックをリセット</button><span class="small">チェックは自動保存</span></div>
+</section>
+<section id="history" class="panel hidden">
+ <div class="card" style="margin-top:0"><div class="row between"><button class="btn" id="prevMonth">‹</button><h2 id="monthTitle" style="margin:0"></h2><button class="btn" id="nextMonth">›</button></div><div class="calendar" id="calendar" style="margin-top:14px"></div><p class="small">● は記録がある日。日付を選ぶと、その日の達成状況を確認できます。</p></div>
+ <div class="card"><h2 id="selectedTitle">選択した日の記録</h2><div id="selectedSummary" class="muted small">日付を選択してください。</div></div>
+</section>
+<section id="review" class="panel hidden">
+ <div class="card" style="margin-top:0"><div class="row between"><button class="btn" id="prevWeek">‹ 前週</button><h2 id="weekTitle" style="margin:0"></h2><button class="btn" id="nextWeek">次週 ›</button></div><div id="weekSummary" style="margin-top:15px"></div></div>
+ <div class="card"><h2>今週の振り返りメモ</h2><textarea id="reviewNote" class="field" placeholder="できたこと、気づいたこと、来週やってみたいこと…"></textarea><button class="btn primary" id="saveReview">振り返りを保存</button><span class="small" id="savedMsg" style="margin-left:8px"></span></div>
+</section>
+<section id="settings" class="panel hidden">
+ <div class="card" style="margin-top:0"><h2>デザイン</h2><p class="small">好きなアクセントカラーを選ぼう。</p><div class="swatches" id="swatches"></div><label class="small" for="ratio">目標イメージ（表示用）</label><div class="row"><span class="small">クール</span><input id="ratio" type="range" min="0" max="100" value="70" style="flex:1;accent-color:var(--accent)"><span class="small">キュート</span></div><div class="small" id="ratioText">クール 70% / キュート 30%</div></div>
+ <div class="card"><h2>毎日の通知</h2><p class="small">通知を許可すると、アプリを開いている間、設定時刻にリマインドします。ブラウザやOSの制限により、アプリを完全に閉じている間の通知は保証されません。</p><label class="small">通知する時刻</label><input id="notifyTime" class="field" type="time" value="20:00"><div class="row"><button class="btn primary" id="enableNotify">通知を許可・設定</button><span class="small" id="notifyStatus">未設定</span></div></div>
+ <div class="card"><h2>データのバックアップ</h2><p class="small">記録をJSONファイルに保存できます。機種変更やブラウザ変更の前に書き出してください。</p><div class="row"><button class="btn" id="exportData">データを書き出す</button><label class="btn">データを読み込む<input id="importData" type="file" accept="application/json" hidden></label></div></div>
+ <div class="card"><h2>データ管理</h2><button class="btn danger" id="deleteAll">すべての記録を削除</button></div>
+</section>
+</main>
+<footer>MY GLOW UP · 自分のペースで、心地よく続けよう。</footer>
+</div>
+<script>
+const groups=[
+ {name:"☀️ 朝のルーティン",items:["洗顔料で優しく洗顔する","化粧水で保湿する","日焼け止めを塗る","髪の寝癖を直して整える","前髪・サイドのまとまりを確認する","眉毛が乱れていないか確認する","唇の乾燥を確認する"]},
+ {name:"🏫 学校に行く前",items:["制服のシワ・汚れを確認する","襟・袖などを整える","爪が清潔か確認する","歯磨き・口臭を確認する","姿勢を意識する","ハンカチ・ティッシュを持つ"]},
+ {name:"🌆 帰宅後",items:["汗や汚れを落とす","必要に応じて洗顔する","肌をこすらず保湿する","髪を優しく整える"]},
+ {name:"🌙 夜のルーティン",items:["洗顔して日焼け止めや汚れを落とす","化粧水で保湿する","ニキビを触ったり潰したりしない","歯磨きをする","爪や眉毛の状態を確認する","十分な睡眠時間を確保する"]}
+];
+const weeklyTasks=["爪を整える","眉毛の伸び具合を確認する","枕カバーを交換する","ヘアブラシを掃除する","靴や通学バッグをきれいにする","肌の調子を振り返る","翌週の服装や髪型を考える"];
+const total=groups.reduce((n,g)=>n+g.items.length,0), weeklyTotal=weeklyTasks.length;
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const shift=(key,n)=>{let d=new Date(key+'T12:00:00');d.setDate(d.getDate()+n);return dateKey(d)};
+const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const monday=key=>{let d=new Date(key+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return dateKey(d)};
+let db=load(), selected=today(), month=new Date(today()+'T12:00:00'), weekStart=monday(today());
+function load(){try{return JSON.parse(localStorage.getItem('myGlowUpV1'))||{days:{},weeks:{},settings:{}}}catch{return {days:{},weeks:{},settings:{}}}}
+function save(){localStorage.setItem('myGlowUpV1',JSON.stringify(db))}
+function dayData(key){return db.days[key]||{checks:{}}}
+function setCheck(key,id,value){if(!db.days[key])db.days[key]={checks:{}};db.days[key].checks[id]=value;save();renderAll()}
+function dayCount(key){let c=dayData(key).checks;return Object.values(c).filter(Boolean).length}
+function dayPct(key){return Math.round(dayCount(key)/total*100)}
+function completed(key){return dayPct(key)===100}
+function calcStreak(){let k=today(),n=0;if(!completed(k))k=shift(k,-1);while(completed(k)&&n<3660){n++;k=shift(k,-1)}return n}
+function weekKeys(start){return Array.from({length:7},(_,i)=>shift(start,i))}
+function weekRate(start){let keys=weekKeys(start);return Math.round(keys.reduce((s,k)=>s+dayPct(k),0)/7)}
+function renderTasks(){let key=selected;let out='';groups.forEach((g,gi)=>{let items=g.items.map((item,ii)=>{let id=`${gi}-${ii}`,yes=!!dayData(key).checks[id];return `<label class="task ${yes?'done':''}"><input type="checkbox" data-id="${id}" ${yes?'checked':''}><span>${item}</span></label>`}).join('');let c=g.items.filter((_,ii)=>dayData(key).checks[`${gi}-${ii}`]).length;out+=`<div class="group"><div class="grouphead"><h3>${g.name}</h3><span class="small">${c}/${g.items.length}</span></div>${items}</div>`});$('tasks').innerHTML=out;$('tasks').querySelectorAll('input').forEach(el=>el.addEventListener('change',()=>setCheck(key,el.dataset.id,el.checked)));$('checkDate').value=selected}
+function renderTop(){let p=dayPct(today()),c=dayCount(today());$('percent').textContent=p+'%';$('bar').style.width=p+'%';$('count').textContent=`${c} / ${total} 完了`; $('message').textContent=p===100?'今日のチェック完了！':p>=50?'いい感じ、その調子！':'できるところからでOK。';$('dateLabel').textContent=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});$('streak').textContent=calcStreak()+'日';$('weekRate').textContent=weekRate(monday(today()))+'%';$('recordDays').textContent=Object.keys(db.days).filter(k=>dayCount(k)>0).length+'日'}
+function renderCalendar(){let y=month.getFullYear(),m=month.getMonth();$('monthTitle').textContent=`${y}年 ${m+1}月`;let first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate();let labels=['月','火','水','木','金','土','日'];let html=labels.map(x=>`<div class="small" style="text-align:center;padding:5px">${x}</div>`).join('');for(let i=0;i<offset;i++)html+='<div></div>';for(let d=1;d<=days;d++){let key=dateKey(new Date(y,m,d)),cls='day'+(key===today()?' today':'')+(key===selected?' selected':'')+(dayCount(key)>0?' marked':'');html+=`<button class="${cls}" data-date="${key}">${d}</button>`}$('calendar').innerHTML=html;$('calendar').querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{selected=b.dataset.date;renderCalendar();$('selectedTitle').textContent=selected+' の記録';$('selectedSummary').textContent=`${dayCount(selected)} / ${total} 項目完了 · 達成率 ${dayPct(selected)}%`})}
+function renderWeek(){let keys=weekKeys(weekStart),end=keys[6];$('weekTitle').textContent=`${weekStart} ～ ${end}`;let rows=keys.map(k=>`<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${new Date(k+'T12:00:00').toLocaleDateString('ja-JP',{month:'numeric',day:'numeric',weekday:'short'})}</span><span>${dayCount(k)}/${total} · ${dayPct(k)}%</span></div>`).join('');$('weekSummary').innerHTML=`<div class="hero"><div><div class="small">週間平均達成率</div><div class="percent" style="font-size:2rem">${weekRate(weekStart)}%</div></div><div class="small">100%達成の日：${keys.filter(completed).length}日</div></div>${rows}`;$('reviewNote').value=db.weeks[weekStart]||''}
+function renderSettings(){let colors=['#8c9eff','#70d6c1','#f2a7c6','#f3bd72','#c4a1ff','#e8e8e8'];$('swatches').innerHTML=colors.map(c=>`<button class="swatch ${getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()===c?'chosen':''}" style="background:${c}" data-color="${c}" aria-label="${c}"></button>`).join('');$('swatches').querySelectorAll('button').forEach(b=>b.onclick=()=>{db.settings.color=b.dataset.color;save();applySettings();renderSettings()});$('ratio').value=db.settings.ratio??70;$('ratioText').textContent=`クール ${$('ratio').value}% / キュート ${100-$('ratio').value}%`;$('notifyTime').value=db.settings.time||'20:00';$('notifyStatus').textContent=db.settings.notify?'設定済み':'未設定'}
+function applySettings(){document.documentElement.style.setProperty('--accent',db.settings.color||'#8c9eff');}
+function renderAll(){renderTop();renderTasks();renderCalendar();renderWeek();renderSettings()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))});
+$('checkDate').onchange=e=>{selected=e.target.value||today();renderTasks();renderCalendar()};
+$('clearDay').onclick=()=>{if(confirm('この日のチェックをすべてリセットしますか？')){db.days[selected]={checks:{}};save();renderAll()}};
+$('prevMonth').onclick=()=>{month.setMonth(month.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{month.setMonth(month.getMonth()+1);renderCalendar()};
+$('prevWeek').onclick=()=>{weekStart=shift(weekStart,-7);renderWeek()};$('nextWeek').onclick=()=>{weekStart=shift(weekStart,7);renderWeek()};
+$('saveReview').onclick=()=>{db.weeks[weekStart]=$('reviewNote').value;save();$('savedMsg').textContent='保存しました';setTimeout(()=>$('savedMsg').textContent='',1800)};
+$('ratio').oninput=e=>{db.settings.ratio=+e.target.value;save();$('ratioText').textContent=`クール ${e.target.value}% / キュート ${100-e.target.value}%`};
+$('enableNotify').onclick=async()=>{if(!('Notification'in window)){alert('このブラウザは通知に対応していません。');return}let p=await Notification.requestPermission();db.settings.notify=p==='granted';db.settings.time=$('notifyTime').value;save();renderSettings();if(p==='granted')new Notification('MY GLOW UP',{body:'今日の垢抜けチェックを確認しよう！'})};
+$('notifyTime').onchange=e=>{db.settings.time=e.target.value;save()};
+let notified='';
+function checkReminder(){if(!db.settings.notify||Notification.permission!=='granted')return;let now=new Date(),key=today()+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');if(key.endsWith(db.settings.time||'20:00')&&notified!==key){notified=key;new Notification('MY GLOW UP',{body:'今日のチェック、忘れていないかな？',icon:'icon.svg'})}}
+setInterval(checkReminder,20000);
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-glow-up-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importData').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(!obj.days||!obj.settings)throw Error();db=obj;save();applySettings();renderAll();alert('バックアップを読み込みました')}catch{alert('ファイルを読み込めませんでした')}}; 
+$('deleteAll').onclick=()=>{if(confirm('すべての記録と設定を削除します。この操作は元に戻せません。')){localStorage.removeItem('myGlowUpV1');db=load();applySettings();renderAll()}};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+applySettings();renderAll();
+</script>
+</body></html>
